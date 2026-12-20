@@ -27,6 +27,7 @@ selected_papers: true
 
 目前，我在[自变量机器人（X Square Robot）](https://x2robot.com)工作，主导基础模型研究中的关键部分，并是以下项目的核心贡献者：
 
+- **[WALL-OSS-1.0](#wall-oss-1-0)**：面向通用机器人操作的原生视觉-语言-动作（VLA）基础模型；
 - **[Wall-OSS-0.5](#wall-oss-0-5)**：我们开源的 4B 视觉-语言-动作（VLA）基础模型，其预训练模型未经任务微调即可在真实机器人上完成操作任务；
 - **[WALL-B 物流分拣](#wall-b-logistics)**：全自主分拣真实物流包裹，已部署到真实产线；
 - **[TwinDEX](#twindex)**：本体一致、高效率的灵巧手数据采集系统。

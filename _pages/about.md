@@ -26,6 +26,7 @@ I am a researcher and AI engineer building intelligent robotic systems that perc
 
 Currently, I work at [X Square Robot](https://x2robot.com/en), where I lead a critical part of our foundation model research and have been a core contributor to:
 
+- **[WALL-OSS-1.0](#wall-oss-1-0)** — our native vision-language-action foundation model for general-purpose robot manipulation;
 - **[Wall-OSS-0.5](#wall-oss-0-5)** — our open-source 4B vision-language-action foundation model, whose pretrained checkpoint already completes real-robot manipulation tasks before any task-specific fine-tuning;
 - **[WALL-B logistics sorting](#wall-b-logistics)** — fully autonomous sorting of real-world parcels, deployed in live production;
 - **[TwinDEX](#twindex)** — an embodiment-consistent, high-efficiency data collection system for dexterous hands.
