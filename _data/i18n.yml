@@ -10,6 +10,9 @@ en:
   all_pubs: Full publication list
   equal: "* Equal contribution"
   email: Email
+  publications_url: /publications/
+  play: Play
+  video_error: Unable to play this video. Open the video file
   join_title: Join Us
   join_body: |
     I hope to work with exceptional people who share the vision of physical AGI, as interns or full-time colleagues. I especially value:
@@ -44,6 +47,9 @@ zh-CN:
   all_pubs: 全部论文
   equal: "* 同等贡献"
   email: 邮箱
+  publications_url: /cn/publications/
+  play: 播放
+  video_error: 无法播放，打开视频文件
   join_title: 加入我们
   join_body: |
     我希望与认同 Physical AGI 愿景的优秀伙伴合作，实习、全职均可。我尤其看重：

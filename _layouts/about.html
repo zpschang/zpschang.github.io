@@ -1,63 +1,64 @@
 ---
 layout: default
 ---
-{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
-<!-- about.html -->
-      <div class="post home">
-        <header class="hero">
-          <div class="hero-text">
-            <h1 class="hero-name">{{ page.hero.name }} <span class="hero-name-alt" lang="{% if page.lang == 'zh-CN' %}en{% else %}zh-CN{% endif %}">{{ page.hero.name_alt }}</span></h1>
-            <p class="hero-role">{{ page.hero.role }} · <a href="{{ page.hero.org_url }}">{{ page.hero.org }}</a></p>
-            {%- if page.hero.tagline %}
-            <p class="hero-tagline">{{ page.hero.tagline }}</p>
-            {%- endif %}
-            <div class="hero-links">
-              {%- if site.scholar_userid %}
-              <a class="pill" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">{% include icon.html name="scholar" %} Google Scholar</a>
-              {%- endif %}
-              {%- if site.github_username %}
-              <a class="pill" href="https://github.com/{{ site.github_username }}">{% include icon.html name="github" %} GitHub</a>
-              {%- endif %}
-              {%- if site.email %}
-              <a class="pill" href="mailto:{{ site.email | encode_email }}">{% include icon.html name="envelope" %} {{ t.email }}</a>
-              {%- endif %}
-            </div>
-          </div>
-          <img class="hero-photo" src="{{ '/assets/img/prof_pic.jpg' | relative_url | bust_file_cache }}" alt="{{ page.hero.name }}" width="160" height="160">
-        </header>
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+<div class="post home">
+  <header class="hero">
+    <div class="hero-identity">
+      <h1>{{ page.hero.name }} <span lang="{% if page.lang == 'zh-CN' %}en{% else %}zh-CN{% endif %}">{{ page.hero.name_alt }}</span></h1>
+      <p class="hero-role">{{ page.hero.role }} · <a href="{{ page.hero.org_url }}">{{ page.hero.org }}</a></p>
+      {% if page.hero.tagline %}<p class="hero-tagline">{{ page.hero.tagline }}</p>{% endif %}
+    </div>
+    <img class="hero-photo" src="{{ '/assets/img/prof_pic.jpg' | relative_url | bust_file_cache }}" alt="{{ page.hero.name }}" width="132" height="132">
+    <div class="hero-links link-line">
+      {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
+      {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+      {% if site.email %}<a href="mailto:{{ site.email | encode_email }}">{{ t.email }}</a>{% endif %}
+    </div>
+  </header>
 
-        <article>
-          {{ content }}
+  <section class="bio-text">
+    {{ content }}
+  </section>
 
-          <h2 id="join">{{ t.join_title }}</h2>
-          <div class="join-card">
-            {{ t.join_body | markdownify }}
-            <div class="join-actions">
-              <a class="join-button" href="mailto:{{ site.email | encode_email }}?subject={{ t.join_subject | uri_escape }}">{% include icon.html name="envelope" %} {{ t.join_button }}</a>
-              <a class="join-more" href="{{ t.join_url | relative_url }}">{{ t.join_more }} &rarr;</a>
-            </div>
-          </div>
+  {% if page.featured_projects %}
+  <section aria-labelledby="projects">
+    <h2 id="projects">{{ t.projects }}</h2>
+    {% include featured_projects.html %}
+  </section>
+  {% endif %}
 
-          {% if page.featured_projects -%}
-          <h2 id="projects">{{ t.projects }}</h2>
-          {%- include featured_projects.html %}
-          {%- endif %}
+  {% if page.news %}
+  <section aria-labelledby="news">
+    <h2 id="news">{{ t.news }}</h2>
+    {% include news_list.html %}
+  </section>
+  {% endif %}
 
-          {% if page.news -%}
-          <h2 id="news">{{ t.news }}</h2>
-          {%- include news_list.html %}
-          {%- endif %}
+  {% if page.selected_papers %}
+  <section aria-labelledby="publications">
+    <h2 id="publications">{{ t.selected_pubs }}</h2>
+    <p class="pubs-note">{{ t.equal }} · <a href="{{ t.publications_url | relative_url }}">{{ t.all_pubs }} →</a></p>
+    {% include selected_papers.html %}
+  </section>
+  {% endif %}
 
-          {% if page.selected_papers -%}
-          <h2 id="publications">{{ t.selected_pubs }}</h2>
-          <p class="pubs-note">{{ t.equal }} · <a href="{{ '/publications/' | relative_url }}">{{ t.all_pubs }} &rarr;</a></p>
-          {%- include selected_papers.html %}
-          {%- endif %}
-
-          <h2 id="experience">{{ t.experience }}</h2>
-          {%- include timeline_list.html section="experience" %}
-
-          <h2 id="education">{{ t.education }}</h2>
-          {%- include timeline_list.html section="education" %}
-        </article>
+  <section aria-labelledby="experience">
+    <h2 id="experience">{{ t.experience }}</h2>
+    {% include timeline_list.html section="experience" %}
+  </section>
+  <section aria-labelledby="education">
+    <h2 id="education">{{ t.education }}</h2>
+    {% include timeline_list.html section="education" %}
+  </section>
+  <section aria-labelledby="join">
+    <h2 id="join">{{ t.join_title }}</h2>
+    <div class="join-copy">
+      {{ t.join_body | markdownify }}
+      <div class="link-line">
+        <a href="mailto:{{ site.email | encode_email }}?subject={{ t.join_subject | uri_escape }}">{{ t.join_button }}</a>
+        <a href="{{ t.join_url | relative_url }}">{{ t.join_more }} →</a>
       </div>
+    </div>
+  </section>
+</div>

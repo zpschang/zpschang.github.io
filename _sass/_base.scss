@@ -839,12 +839,14 @@ code {
 
 
 // Transitioning Themes
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.transition,
+  html.transition *,
+  html.transition *:before,
+  html.transition *:after {
+    transition: background-color 160ms, color 160ms, border-color 160ms !important;
+    transition-delay: 0 !important;
+  }
 }
 
 // Extra Markdown style (post Customization)

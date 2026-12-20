@@ -1,4 +1,8 @@
 # Homepage news, shared by the English (/) and Chinese (/cn/) pages. Newest first; `en` / `zh` accept Markdown.
+- date: 2026-11-23
+  en: Introduced [WALL-OSS-1.0](https://x2robot.com/blogs/wall-oss-1-en/), our native VLA foundation model for general-purpose robot manipulation.
+  zh: 发布 [WALL-OSS-1.0](https://x2robot.com/blogs/wall-oss-1/)，面向通用机器人操作的原生视觉语言动作基础模型。
+
 - date: 2026-09-02
   en: Introduced [TwinDEX](https://x2robot.com/en/pages/twindex), an embodiment-consistent, high-efficiency data collection system for dexterous hands.
   zh: 发布 [TwinDEX](https://x2robot.com/pages/twindex)：本体一致、高效率的灵巧手数据采集系统。

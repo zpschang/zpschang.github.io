@@ -1,36 +1,48 @@
-{%- comment -%} Project cards from _data/featured.yml; picks the page language. {%- endcomment -%}
-{%- assign zh = false -%}
-{%- if page.lang == 'zh-CN' -%}{%- assign zh = true -%}{%- endif -%}
-<div class="project-grid">
-  {%- for p in site.data.featured %}
-  {%- assign first_url = p.links[0].url -%}
-  {%- if zh and p.links[0].url_zh -%}{%- assign first_url = p.links[0].url_zh -%}{%- endif %}
-  <div class="project-card{% if p.wide %} project-card--wide{% endif %}" id="{{ p.key }}">
-    {%- capture p_alt %}{% if zh and p.name_zh %}{{ p.name_zh }}{% else %}{{ p.name }}{% endif %}{% endcapture %}
-    <a class="project-img-link" href="{{ first_url }}">
-      {%- if p.video %}
-      <video class="project-img" data-autoplay muted loop playsinline preload="none" data-poster="{{ p.image | prepend: '/assets/img/projects/' | relative_url }}" aria-label="{{ p_alt }}">
-        <source src="{{ p.video | prepend: '/assets/video/projects/' | append: '.mp4' | relative_url }}" type="video/mp4">
-      </video>
-      {%- else %}
-      <img class="project-img" src="{{ p.image | prepend: '/assets/img/projects/' | relative_url }}" alt="{{ p_alt }}" loading="lazy">
-      {%- endif %}
-    </a>
-    <div class="project-body">
-      <div class="project-head">
-        <h3 class="project-name">{% if zh and p.name_zh %}{{ p.name_zh }}{% else %}{{ p.name }}{% endif %}</h3>
-        {%- if p.role_en %}
-        <span class="project-role">{% if zh %}{{ p.role_zh }}{% else %}{{ p.role_en }}{% endif %}</span>
-        {%- endif %}
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% for p in site.data.featured %}
+  {% assign title = p.name %}
+  {% assign desc = p.desc_en %}
+  {% assign caption = p.caption_en | default: p.name %}
+  {% if zh %}
+    {% assign title = p.name_zh | default: p.name %}
+    {% assign desc = p.desc_zh %}
+    {% assign caption = p.caption_zh | default: title %}
+  {% endif %}
+  <article class="project-body {% if forloop.first %}project-feature{% else %}project-row{% endif %}" id="{{ p.key }}">
+    {% assign poster = p.image | prepend: '/assets/img/projects/' | relative_url %}
+    {% if p.video %}
+      {% assign video = p.video | prepend: '/assets/video/projects/' | append: '.mp4' | relative_url %}
+      <div class="demo">
+        <video controls muted playsinline preload="none" poster="{{ poster }}" aria-label="{{ caption | escape }}">
+          <source src="{{ video }}" type="video/mp4">
+        </video>
+        <button class="demo-start" type="button" hidden aria-label="{{ t.play }} {{ caption | escape }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 7.6 16.5 12l-7 4.4Z" fill="currentColor"/></svg>
+          {% if p.caption_en %}{{ caption }}{% endif %}
+        </button>
+        <a class="demo-error" hidden href="{{ video }}">{{ t.video_error }} ↗</a>
       </div>
-      <p class="project-desc">{% if zh %}{{ p.desc_zh }}{% else %}{{ p.desc_en }}{% endif %}</p>
-      <div class="project-links">
-        {%- for l in p.links %}
-        {%- if zh and l.en_only %}{% continue %}{% endif %}
-        <a href="{% if zh and l.url_zh %}{{ l.url_zh }}{% else %}{{ l.url }}{% endif %}">{% if zh %}{{ l.label_zh | default: l.label }}{% else %}{{ l.label }}{% endif %}</a>
-        {%- endfor %}
+    {% else %}
+      <img class="project-still" loading="lazy" src="{{ poster }}" alt="{{ title | escape }}">
+    {% endif %}
+    <div class="project-text">
+      <h3>{{ title }}</h3>
+      {% if p.date %}
+      <div class="project-meta">
+        {% if p.role_en %}<span>{% if zh %}{{ p.role_zh }}{% else %}{{ p.role_en }}{% endif %}</span> · {% endif %}
+        <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% if zh %}{{ p.date | date: '%Y 年 %-m 月' }}{% else %}{{ p.date | date: '%B %Y' }}{% endif %}</time>
+      </div>
+      {{ desc | markdownify }}
+      {% else %}
+      <p>{{ desc }}</p>
+      {% endif %}
+      <div class="link-line">
+        {% for l in p.links %}
+          {% if zh and l.en_only %}{% continue %}{% endif %}
+          <a href="{% if zh and l.url_zh %}{{ l.url_zh }}{% else %}{{ l.url }}{% endif %}">{% if zh %}{{ l.label_zh | default: l.label }}{% else %}{{ l.label }}{% endif %}</a>
+        {% endfor %}
       </div>
     </div>
-  </div>
-  {%- endfor %}
-</div>
+  </article>
+{% endfor %}

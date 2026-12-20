@@ -1,313 +1,208 @@
-/*******************************************************************************
- * Site-specific styles (homepage hero, project cards, news, publications).
- * Loaded last in assets/css/main.scss, so these override the theme defaults.
- ******************************************************************************/
+// Typography and colors. Use local serif faces only for the name and page titles.
+$display: Georgia, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+$body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 
-// System font stack: no web-font download (Google Fonts is slow or blocked in
-// mainland China), and proper Chinese glyphs on every platform.
-// Latin faces come first (incl. common Linux ones), so English punctuation such as ’ is never
-// drawn full-width by a CJK font; Chinese glyphs fall through to the CJK faces.
-$font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-  "Noto Sans", "Liberation Sans", "DejaVu Sans",
-  "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
-
-body,
-.navbar,
-h1, h2, h3, h4, h5, h6,
-.btn {
-  font-family: $font-stack;
+:root {
+  --global-text-color: #18222e;
+  --global-text-color-light: #576677;
+  --global-theme-color: #21598b;
+  --global-hover-color: #17456e;
+  --global-divider-color: #e1e6e9;
+  --bar: 56px;
 }
-
-body {
-  line-height: 1.65;
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --global-bg-color: #171c22;
+  --global-text-color: #eef1f4;
+  --global-text-color-light: #acb6c3;
+  --global-theme-color: #95c7f3;
+  --global-hover-color: #bcdfff;
+  --global-divider-color: #343d45;
 }
-
-.navbar .nav-link {
-  font-size: 0.95rem;
+body, h1, h2, h3, h4, h5, h6, .btn, button { font-family: $body-font; }
+body { line-height: 1.65; }
+body.fixed-top-nav { padding-top: var(--bar); }
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  main { flex: 1 0 auto; }
 }
+.container { max-width: 866px; padding-inline: clamp(16px, 4.7vw, 38px); }
+// Keep the gap outside calc() because the CSS minifier rewrites its custom property.
+html { scroll-padding-top: 18px; }
+main [id] { scroll-margin-top: var(--bar); }
+a:hover { text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible, video:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+[hidden] { display: none !important; }
 
-// Language switch: "EN / 中", current language highlighted, the other one a quiet link.
-.navbar .lang-switch .lang-seg {
+.site-head { background: var(--global-bg-color); }
+.site-nav {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.3rem;
-}
-
-.navbar .lang-switch .lang-current {
-  color: var(--global-theme-color);
-  font-weight: 600;
-}
-
-.navbar .lang-switch .lang-sep {
-  color: var(--global-text-color-light);
-  opacity: 0.6;
-}
-
-.navbar.navbar-light .navbar-nav .lang-switch .lang-seg a {
-  color: var(--global-text-color-light);
-  // Larger tap target (about 44px tall) without moving anything.
-  padding: 0.6rem 0.45rem;
-  margin: -0.6rem -0.45rem;
-
-  &:hover {
+  gap: 25px;
+  height: var(--bar);
+  font-size: .875rem;
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline: clamp(16px, 4.7vw, 38px);
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  a, button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+    &:hover { color: var(--global-theme-color); }
+  }
+  a[aria-current] { color: var(--global-text-color); font-weight: 600; }
+  .lang-switch {
+    gap: 5px;
+    margin-left: auto;
     color: var(--global-theme-color);
-    text-decoration: none;
+    font-size: .82rem;
+    span { color: var(--global-text-color-light); }
   }
+  #light-toggle { width: 44px; margin-inline: -13px; color: var(--global-text-color-light); cursor: pointer; }
+  #light-toggle:hover { color: var(--global-theme-color); }
 }
 
-// ---------------------------------------------------------------- Hero header
-
-.home .hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 1.25rem 0 1.75rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.home .hero-name {
-  font-size: 2.4rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  margin: 0 0 0.4rem;
-}
-
-.home .hero-name .hero-name-alt {
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--global-text-color-light);
-  margin-left: 0.25rem;
-}
-
-.home .hero-role {
-  font-size: 1.15rem;
-  margin: 0 0 0.2rem;
-}
-
-.home .hero-tagline {
-  color: var(--global-text-color-light);
-  margin: 0 0 1rem;
-}
-
-.home .hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.home .pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 999px;
-  font-size: 0.88rem;
-  color: var(--global-text-color);
-  transition: border-color 0.15s, color 0.15s;
-
-  i {
-    color: inherit;
-  }
-
-  &:hover {
-    border-color: var(--global-theme-color);
-    color: var(--global-theme-color);
-    text-decoration: none;
-  }
-}
-
-.home .hero-photo {
-  width: 160px;
-  height: 160px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
-}
-
-// ---------------------------------------------------------------- Section headings
-
-.home article h2 {
-  font-size: 1.35rem;
-  font-weight: 650;
-  margin: 2.4rem 0 1rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-
-.home article p {
-  margin-bottom: 0.9rem;
-}
-
-// ---------------------------------------------------------------- Project cards
-
-.project-grid {
+// Profile
+.hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 10px;
-  background: var(--global-card-bg-color);
-  scroll-margin-top: 80px; // keep anchored cards clear of the fixed navbar
-  transition: box-shadow 0.2s, transform 0.2s;
-
-  &:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
+  grid-template-columns: minmax(0,1fr) 132px;
+  column-gap: 46px;
+  padding: 37px 0 29px;
+  h1 {
+    font: 600 2.625rem/1.2 $display;
+    letter-spacing: -.035em;
+    margin: 0;
+    span { font: 400 1.44rem/1.25 $display; margin-left: 4px; color: var(--global-text-color-light); letter-spacing: normal; white-space: nowrap; }
   }
-
-  &:target {
-    border-color: var(--global-theme-color);
-  }
+  p { margin: 0; text-wrap: pretty; }
+  .hero-role { margin-top: 6px; font-size: .96rem; color: var(--global-text-color-light); }
+  .hero-tagline { margin-top: 6px; }
+  .hero-photo { width: 100%; height: auto; border-radius: 50%; grid-area: 1/2/3/3; align-self: center; }
+  .hero-links { margin-top: 2px; }
+}
+html:lang(zh-CN) .hero h1 { letter-spacing: .02em; }
+.bio-text, .join-copy {
+  font-size: .965rem;
+  line-height: 1.7;
+  p, ul { margin: 0 0 .8em; }
+  p:last-child { margin: 0; }
+  ul { padding-left: 1.35em; }
+  li + li { margin-top: .4em; }
+  li::marker { color: var(--global-text-color-light); }
+  strong { font-weight: 600; }
+}
+html:lang(zh-CN) {
+  .bio-text, .join-copy, .project-text p { line-height: 1.8; }
 }
 
-.project-img-link {
-  display: block;
-  line-height: 0;
-}
-
-video.project-img {
-  display: block;
-}
-
-.project-img {
-  width: 100%;
-  max-width: none;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  background: rgba(128, 128, 128, 0.12);
-}
-
-.project-body {
+.link-line {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 0.8rem 0.95rem 0.9rem;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-items: center;
+  font-size: .875rem;
+  font-weight: 500;
+  a { display: inline-flex; align-items: center; min-height: 44px; }
+  a::after { content: "↗"; font: 400 .86em/1 system-ui; margin-left: .25em; }
 }
-
-.project-head {
+.home section + section { margin-top: 34px; }
+.home section > h2, .post:not(.home) article h2:not(.bibliography) {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.3rem;
+  gap: 18px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 620;
+  margin: 0 0 14px;
+  &::after { content: ""; height: 1px; flex: 1; background: var(--global-divider-color); }
 }
+.home #projects { margin-bottom: 20px; }
+.join-copy .link-line a::after { content: none; }
+.join-copy p:last-of-type { margin-bottom: 0; }
 
-.project-card .project-name {
-  font-size: 1.05rem;
-  font-weight: 650;
-  margin: 0;
+// All projects are visible. Give the lead project a larger player.
+.project-body {
+  display: grid;
+  grid-template-columns: 46% minmax(0,1fr);
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 22px;
 }
-
-.project-card .project-role {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--global-theme-color);
-  border: 1px solid var(--global-theme-color);
-  border-radius: 999px;
-  padding: 0.05rem 0.55rem;
+.project-text {
+  h3 { font-size: 1.6rem; font-weight: 650; line-height: 1.23; letter-spacing: -.025em; margin: 0; }
+  .project-meta { font-size: .84rem; margin-top: 4px; color: var(--global-text-color-light); }
+  .project-meta span { color: var(--global-theme-color); }
+  p { font-size: .94rem; line-height: 1.56; margin: 10px 0 0; text-wrap: pretty; }
+  .link-line { margin: 2px 0 -9px; }
 }
-
-.project-card .project-desc {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  margin: 0 0 0.6rem;
-  text-wrap: pretty; // avoid a lone character on the last line
+.demo, .project-still {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #12181d;
 }
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
-  margin-top: auto;
-  font-size: 0.88rem;
-  font-weight: 500;
+.demo {
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  video:not([controls]) { object-fit: cover; }
+  video:focus-visible { outline-offset: -3px; }
+  button, .demo-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 14px 16px;
+    background: linear-gradient(transparent 67%, rgba(8,14,21,.76));
+    border: 0;
+    color: #fff;
+    font-size: .83rem;
+    font-weight: 500;
+    line-height: 22px;
+    cursor: pointer;
+  }
+  svg { flex: none; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+  button:hover svg { fill: rgba(255,255,255,.25); }
 }
-
-.project-card--wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-
-  .project-img-link {
-    flex: 0 0 46%;
-  }
-
-  .project-img {
-    height: 100%;
-    min-height: 200px;
-    aspect-ratio: auto;
-  }
-
-  .project-body {
-    padding: 1.1rem 1.3rem;
-  }
-
-  .project-name {
-    font-size: 1.3rem;
-  }
-
-  .project-desc {
-    font-size: 0.95rem;
-  }
+.project-row {
+  grid-template-columns: 35% minmax(0,1fr);
+  gap: 26px;
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 22px;
+  h3 { font-size: 1.2rem; letter-spacing: -.015em; }
+  p { margin-top: 7px; }
+  .demo-start { padding: 12px; background: linear-gradient(35deg, rgba(8,14,21,.52), transparent 36%); }
+  .demo-start svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 2px #17203055); }
 }
-
-@media (max-width: 767.98px) {
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-card--wide {
-    flex-direction: column;
-
-    .project-img-link {
-      flex: 0 0 auto;
-    }
-
-    .project-img {
-      height: auto;
-      min-height: 0;
-      aspect-ratio: 2 / 1;
-    }
-  }
-}
-
-// ---------------------------------------------------------------- News
-
 .news-list {
+  font-size: .95rem;
   list-style: none;
   padding: 0;
   margin: 0;
-
-  li {
-    display: grid;
-    grid-template-columns: 5.2rem minmax(0, 1fr);
-    gap: 0.9rem;
-    padding: 0.4rem 0;
-  }
+  li { display: grid; grid-template-columns: 5rem minmax(0,1fr); gap: 1rem; padding: 6px 0; }
+  .news-date { color: var(--global-text-color-light); font-size: .87rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 1px; }
 }
+.news-list.timeline-list li { grid-template-columns: 9.6rem minmax(0,1fr); }
 
-.news-list .news-date {
-  color: var(--global-text-color-light);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-// ---------------------------------------------------------------- Publications
-
+// Full publication list
 .pubs-note {
   font-size: 0.9rem;
   color: var(--global-text-color-light);
@@ -426,163 +321,8 @@ video.project-img {
       }
     }
 
-    .links a.btn {
-      margin: 0.35rem 0.3rem 0 0;
-      padding: 0.1rem 0.6rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: none;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 4px;
-      color: var(--global-text-color);
-
-      &:hover {
-        color: var(--global-theme-color);
-        border-color: var(--global-theme-color);
-      }
-    }
   }
 }
-
-// ---------------------------------------------------------------- Footer
-
-footer.site-footer {
-  font-size: 0.82rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-
-  .container {
-    color: var(--global-text-color-light);
-  }
-}
-
-// ---------------------------------------------------------------- Small screens
-
-@media (max-width: 575.98px) {
-  .home .hero {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .home .hero-photo {
-    width: 112px;
-    height: 112px;
-  }
-
-  .home .hero {
-    padding-top: 0;
-  }
-
-  .home .hero-name {
-    font-size: 2rem;
-  }
-
-  .news-list li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.1rem;
-  }
-}
-
-// ---------------------------------------------------------------- Interaction polish
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-// Anchored sections and cards land clear of the fixed navbar.
-.home article h2[id],
-.project-card {
-  scroll-margin-top: 80px;
-}
-
-// Navbar name on the homepage: hidden while the header is visible, fades in after it.
-.navbar .brand-autohide {
-  opacity: 0;
-  visibility: hidden; // also out of the tab order while hidden
-  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
-
-  &.brand-visible {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.25s ease, visibility 0s;
-  }
-}
-
-// Cards: subtle image zoom on hover, and a short highlight when jumped to from the About text.
-.project-img-link {
-  overflow: hidden;
-}
-
-.project-img {
-  transition: transform 0.45s ease;
-}
-
-.project-card:hover .project-img {
-  transform: scale(1.03);
-}
-
-@keyframes project-target-flash {
-  from {
-    box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.35);
-  }
-
-  to {
-    box-shadow: 0 0 0 0 rgba(26, 95, 180, 0);
-  }
-}
-
-.project-card:target {
-  animation: project-target-flash 1.8s ease-out;
-}
-
-.home .pill:hover {
-  background-color: rgba(26, 95, 180, 0.06);
-}
-
-html[data-theme='dark'] .home .pill:hover {
-  background-color: rgba(122, 182, 240, 0.1);
-}
-
-// Visible keyboard focus.
-a:focus-visible,
-button:focus-visible,
-.btn:focus-visible {
-  outline: 2px solid var(--global-theme-color);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar .brand-autohide,
-  .project-card,
-  .project-card:hover,
-  .project-img,
-  .project-card:hover .project-img {
-    transition: none;
-    transform: none;
-    animation: none;
-  }
-}
-
-// ---------------------------------------------------------------- Page titles (Publications, Blog)
-
-.post-header .post-title {
-  font-size: 2rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin-top: 1.25rem;
-}
-
-.post-header .post-description {
-  color: var(--global-text-color-light);
-  margin-bottom: 0;
-}
-
-// ---------------------------------------------------------------- Review fixes
-
 // Chinese page: publication-list UI strings (author toggle, "et al.") come in both languages.
 .i18n-zh {
   display: none;
@@ -609,24 +349,6 @@ html:lang(zh-CN) {
   word-break: break-word;
 }
 
-.publications .links button.btn {
-  margin: 0.35rem 0.3rem 0 0;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: none;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--global-text-color);
-  cursor: pointer;
-
-  &:hover {
-    color: var(--global-theme-color);
-    border-color: var(--global-theme-color);
-  }
-}
-
 // Inline SVG icons (_includes/icon.html), aligned like the icon font they replace.
 .icon {
   display: inline-block;
@@ -635,124 +357,97 @@ html:lang(zh-CN) {
   overflow: visible;
 }
 
-// The Scholar glyph runs smaller than the other icons next to it.
-.home .pill .icon-scholar {
-  font-size: 1.15em;
+.post:not(.home) {
+  padding-top: 36px;
+  .post-title { font: 600 2.25rem/1.25 $display; margin-bottom: 10px; }
+  .post-description { color: var(--global-text-color-light); margin-bottom: 20px; }
+  article h2:not(.bibliography) { margin-top: 2rem; }
+  article h3 { font-size: 1.05rem; font-weight: 600; margin: 1.55rem 0 .6rem; }
+  article ul { padding-left: 1.25rem; }
+  article li { margin-bottom: .4rem; }
 }
-
-// Footer sits at the bottom of short pages (e.g. 404).
-body.sticky-bottom-footer {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-
-  > .container.mt-5 {
-    flex: 1 0 auto;
+.publications ol.bibliography li {
+  .links a.btn, .links button.btn {
+    padding: 4px 0;
+    margin: 2px .85rem 0 0;
+    color: var(--global-theme-color);
+    border: 0;
+    border-radius: 0;
+    font-size: .84rem;
+    text-transform: none;
+    &:hover { text-decoration: underline; text-underline-offset: 3px; }
   }
+  [id]:target .title { color: var(--global-theme-color); }
 }
-
-.notfound-links a {
-  display: inline-block;
-  margin-right: 1.25rem;
-  font-weight: 500;
+.join-button { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; }
+.notfound-links a { display: inline-block; margin-right: 1rem; }
+.site-footer.sticky-bottom {
+  font-size: .78rem;
+  border-top: 0;
+  padding: 0 0 1.5rem;
+  .container { color: var(--global-text-color-light); }
+  .container::before { display: block; content: ""; border-top: 1px solid var(--global-divider-color); margin-bottom: 20px; }
 }
-
-// About Me: list of core contributions (not the news list)
-.home article ul:not(.news-list) {
-  padding-left: 1.25rem;
-  margin-bottom: 0.9rem;
-
-  li {
-    margin-bottom: 0.35rem;
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0,1fr) 106px; column-gap: 24px; padding: 27px 0 21px; }
+  .project-body { gap: 22px; grid-template-columns: 43% minmax(0,1fr); }
+  .project-row { grid-template-columns: 36% minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  :root { --bar: 49px; }
+  .site-nav {
+    gap: clamp(8px, 4.4vw, 18px);
+    font-size: .82rem;
+    .lang-switch { min-width: 32px; }
+    #light-toggle { margin-inline: -10px; }
   }
-}
-
-// ---------------------------------------------------------------- Join Us (homepage section + /join/ pages)
-
-.join-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  margin-top: 0.25rem;
-}
-
-.join-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 1rem;
-  border: 1px solid var(--global-theme-color);
-  border-radius: 999px;
-  color: var(--global-theme-color);
-  font-weight: 500;
-  transition: background-color 0.15s;
-
-  i {
-    color: inherit;
+  .hero {
+    grid-template-columns: minmax(0,1fr) 72px;
+    align-items: center;
+    column-gap: 10px;
+    padding: 23px 0 16px;
+    h1 { font-size: clamp(1.65rem, 7.8vw, 2rem); }
+    h1 span { font-size: clamp(.93rem, 4.45vw, 1.12rem); margin-left: 2px; }
+    .hero-role { font-size: .875rem; margin-top: 4px; text-wrap: balance; }
+    .hero-photo { grid-area: 1/2/2/3; margin: 0; }
+    .hero-tagline { font-size: .9rem; }
+    .hero-links { grid-column: 1/-1; gap: 16px; font-size: .84rem; }
   }
-
-  &:hover {
-    background-color: rgba(26, 95, 180, 0.08);
-    text-decoration: none;
+  .bio-text, .join-copy { font-size: .94rem; }
+  .home section + section { margin-top: 26px; }
+  .home section > h2 { font-size: 1.08rem; gap: 13px; }
+  .home #projects { margin-bottom: 15px; }
+  .project-body {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+    margin-bottom: 18px;
   }
+  .project-text h3 { font-size: 1.44rem; }
+  .project-text p { margin-top: 8px; }
+  .project-row { padding-top: 20px; }
+  .project-row h3 { font-size: 1.2rem; }
+  .news-list.timeline-list li { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .news-list li { grid-template-columns: 4.4rem minmax(0,1fr); gap: 9px; }
+  .news-list .news-date { font-size: .81rem; }
+  .post:not(.home) { padding-top: 24px; }
+  .post:not(.home) .post-title { font-size: 1.9rem; }
+  .publications ol.bibliography li .abbr { margin-bottom: 5px; }
 }
-
-html[data-theme='dark'] .join-button:hover {
-  background-color: rgba(122, 182, 240, 0.12);
+@media (max-width: 400px) {
+  .hero .hero-links a::after { display: none; }
 }
-
-.join-more {
-  font-weight: 500;
+@media (max-width: 360px) {
+  .hero { grid-template-columns: 1fr 56px; }
+  .hero h1 span { display: block; margin: 2px 0 0; }
+  .hero .hero-links { gap: 10px; }
+  .hero .hero-links { font-size: .79rem; }
+  .site-nav { gap: 8px; }
 }
-
-// Section headings and lists on content pages (e.g. /join/) match the homepage.
-.post:not(.home) article h2 {
-  font-size: 1.35rem;
-  font-weight: 650;
-  margin: 2.2rem 0 0.9rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--global-divider-color);
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
-
-.post:not(.home) article h3 {
-  font-size: 1.1rem;
-  font-weight: 650;
-  margin: 1.5rem 0 0.6rem;
-}
-
-.post:not(.home) article ul {
-  padding-left: 1.25rem;
-
-  li {
-    margin-bottom: 0.35rem;
-  }
-}
-
-// Education / Experience: same layout as News, wider date column for ranges.
-.news-list.timeline-list li {
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-}
-
-@media (max-width: 575.98px) {
-  .news-list.timeline-list li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-// Theme toggle: larger tap target without moving the icon.
-#light-toggle {
-  padding: 0.5rem 0.6rem;
-  margin: -0.5rem -0.6rem;
-
-  .icon {
-    box-sizing: content-box; // the theme's padding sits around the 1em glyph, as with the icon font
-  }
-}
-
 @media print {
-  // Bootstrap prints abbr titles after the text; for venue badges that overlaps the paper title.
-  abbr.badge[title]::after {
-    content: none !important;
-  }
+  abbr.badge[title]::after { content: none !important; }
+  .site-head, .demo-start { display: none; }
+  body.fixed-top-nav { padding-top: 0; }
 }
